@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - Ocean View Resort</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-layout">
+    <!-- Sidebar -->
+    <div th:replace="~{fragments/layout :: sidebar('help')}"></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div th:replace="~{fragments/layout :: topbar}"></div>
+
+        <!-- Page Content -->
+        <div class="page-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <p style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--primary); font-weight:700;">
+                        &#128214; Documentation</p>
+                    <h1>Staff Help Center</h1>
+                    <p class="page-subtitle">Welcome to the Ocean View internal guide. Find step-by-step instructions for
+                        managing reservations, guest profiles, and billing.</p>
+                </div>
+            </div>
+
+            <div class="help-layout">
+                <!-- Help Sidebar / Topics Navigation -->
+                <div class="help-sidebar">
+                    <h3>Topics</h3>
+                    <a href="#topic-login" class="help-topic-link">&#128273; How to Login</a>
+                    <a href="#topic-reservation" class="help-topic-link">&#10753; How to Add a Reservation</a>
+                    <a href="#topic-search" class="help-topic-link">&#128269; How to Search and View Bookings</a>
+                    <a href="#topic-billing-calc" class="help-topic-link">&#128196; How Billing is Calculated</a>
+                    <a href="#topic-print" class="help-topic-link">&#128424; How to Print a Bill</a>
+                    <a href="#topic-conflicts" class="help-topic-link">&#9888; Troubleshooting Booking Conflicts</a>
+
+                    <div class="support-cta">
+                        <p style="font-size:24px;">&#127760;</p>
+                        <h4>Still Need Help?</h4>
+                        <p>Our IT team is available 24/7 for critical system failures.</p>
+                        <a href="#" class="btn btn-success" style="width:100%; font-size:12px;">Open Support Ticket</a>
+                    </div>
+                </div>
+
+                <!-- Help Content -->
+                <div class="help-content">
+                    <!-- Topic 1: How to Login -->
+                    <div class="accordion-item" id="topic-login">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>&#128273; How to Login</span>
+                            <span class="accordion-arrow">&#9650;</span>
+                        </div>
+                        <div class="accordion-body" style="display:block;">
+                            <p>Accessing the Ocean View management portal requires authorized credentials provided by IT.</p>
+                            <ol class="step-list">
+                                <li>
+                                    <span class="step-number">1</span>
+                                    <span>Navigate to the login URL provided during your orientation.</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">2</span>
+                                    <span>Enter your assigned employee username and secure password.</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">3</span>
+                                    <span>Click the 'Login' button to access the dashboard.</span>
+                                </li>
+                            </ol>
+                            <div class="pro-tip">
+                                <strong>&#128161; Pro Tip:</strong> If you forget your password, contact the IT department immediately
+                                for a reset. Do not share your credentials with other staff members.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Topic 2: How to Add a Reservation -->
+                    <div class="accordion-item" id="topic-reservation">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>&#10753; How to Add a Reservation</span>
+                            <span class="accordion-arrow">&#9650;</span>
+                        </div>
+                        <div class="accordion-body" style="display:block;">
+                            <p>Creating new bookings is the core functionality of our system. Ensure all guest details are accurate.</p>
+                            <ol class="step-list">
+                                <li>
+                                    <span class="step-number">1</span>
+                                    <span>Click <strong>'Add Reservation'</strong> in the left sidebar navigation.</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">2</span>
+                                    <span>Fill in Guest Information including Name, Contact, and Address.</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">3</span>
+                                    <span>Select Room Type and Check-in/out dates using the calendar picker.</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">4</span>
+                                    <span>Click <strong>'Save Reservation'</strong> to finalize the booking.</span>
+                                </li>
+                            </ol>
+                            <div class="pro-tip">
+                                <strong>&#128161; Pro Tip:</strong> Always double-check the 'Notes' section for special guest requests like
+                                extra towels or late check-in.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Topic 3: How to Search and View Bookings -->
+                    <div class="accordion-item" id="topic-search">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>&#128269; How to Search and View Bookings</span>
+                            <span class="accordion-arrow">&#9660;</span>
+                        </div>
+                        <div class="accordion-body" style="display:none;">
+                            <p>You can search for reservations using the search bar at the top of the dashboard.</p>
+                            <ol class="step-list">
+                                <li>
+                                    <span class="step-number">1</span>
+                                    <span>Use the search bar to enter a reservation number (e.g., RES-8821) or guest name.</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">2</span>
+                                    <span>Click on a reservation number link to view the full profile.</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">3</span>
+                                    <span>Use the filter field in the Recent Reservations table for quick filtering.</span>
+                                </li>
+                            </ol>
+                            <div class="pro-tip">
+                                <strong>&#128161; Pro Tip:</strong> The dashboard shows the 10 most recent reservations.
+                                Use search to find older bookings.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Topic 4: How Billing is Calculated -->
+                    <div class="accordion-item" id="topic-billing-calc">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>&#128196; How Billing is Calculated</span>
+                            <span class="accordion-arrow">&#9660;</span>
+                        </div>
+                        <div class="accordion-body" style="display:none;">
+                            <p>Bills are automatically calculated based on room rates and stay duration.</p>
+                            <ol class="step-list">
+                                <li>
+                                    <span class="step-number">1</span>
+                                    <span><strong>Room Charges</strong> = Number of Nights &times; Room Rate per Night</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">2</span>
+                                    <span><strong>Service Charge</strong> = 10% of Room Charges</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">3</span>
+                                    <span><strong>Tourism VAT</strong> = 8% of Room Charges</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">4</span>
+                                    <span><strong>Total</strong> = Room Charges + Service Charge + VAT</span>
+                                </li>
+                            </ol>
+                            <h4 style="margin:16px 0 8px; font-size:14px;">Room Rate Reference:</h4>
+                            <table class="charges-table" style="margin:0;">
+                                <tr><td>Single Room</td><td class="amount">$100 / night</td></tr>
+                                <tr><td>Double Room</td><td class="amount">$150 / night</td></tr>
+                                <tr><td>Deluxe Ocean View</td><td class="amount">$200 / night</td></tr>
+                                <tr><td>Deluxe Ocean Suite</td><td class="amount">$250 / night</td></tr>
+                                <tr><td>Family Suite</td><td class="amount">$300 / night</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Topic 5: How to Print a Bill -->
+                    <div class="accordion-item" id="topic-print">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>&#128424; How to Print a Bill</span>
+                            <span class="accordion-arrow">&#9660;</span>
+                        </div>
+                        <div class="accordion-body" style="display:none;">
+                            <ol class="step-list">
+                                <li>
+                                    <span class="step-number">1</span>
+                                    <span>Navigate to <strong>Billing</strong> from the sidebar.</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">2</span>
+                                    <span>Enter the reservation number and click <strong>Verify</strong>.</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">3</span>
+                                    <span>Review the charges breakdown and invoice preview.</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">4</span>
+                                    <span>Click <strong>Print Bill</strong> or press <strong>Ctrl+P</strong> to print.</span>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- Topic 6: Troubleshooting Booking Conflicts -->
+                    <div class="accordion-item" id="topic-conflicts">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>&#9888; Troubleshooting Booking Conflicts</span>
+                            <span class="accordion-arrow">&#9660;</span>
+                        </div>
+                        <div class="accordion-body" style="display:none;">
+                            <p>Booking conflicts occur when a room type is unavailable for the selected dates.</p>
+                            <ol class="step-list">
+                                <li>
+                                    <span class="step-number">1</span>
+                                    <span>Check if the selected room type has availability for the requested dates.</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">2</span>
+                                    <span>Try adjusting the check-in or check-out dates slightly.</span>
+                                </li>
+                                <li>
+                                    <span class="step-number">3</span>
+                                    <span>Consider upgrading or changing the room type to find availability.</span>
+                                </li>
+                            </ol>
+                            <div class="pro-tip">
+                                <strong>&#128161; Pro Tip:</strong> If conflicts persist, contact the reservation manager
+                                for manual overrides or waitlist options.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Links -->
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px;">
+                        <div class="card" style="padding:20px;">
+                            <h3 style="font-size:14px; margin-bottom:4px;">Video Tutorials</h3>
+                            <p style="font-size:12px; color:var(--gray);">Watch screen-recorded walkthroughs of complex tasks on our private channel.</p>
+                        </div>
+                        <div class="card" style="padding:20px;">
+                            <h3 style="font-size:14px; margin-bottom:4px;">
+                                System Updates <span class="badge badge-cancelled" style="font-size:9px;">New</span>
+                            </h3>
+                            <p style="font-size:12px; color:var(--gray);">Read about the latest version 1.2.0 changes and new automation features.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div th:replace="~{fragments/layout :: footer}"></div>
+    </div>
+
+    <!-- Logout Modal -->
+    <div th:replace="~{fragments/layout :: logoutModal}"></div>
+</div>
+
+<script>
+function toggleAccordion(header) {
+    var body = header.nextElementSibling;
+    var arrow = header.querySelector('.accordion-arrow');
+    if (body.style.display === 'none') {
+        body.style.display = 'block';
+        arrow.innerHTML = '&#9650;';
+    } else {
+        body.style.display = 'none';
+        arrow.innerHTML = '&#9660;';
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Ocean View Resort</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-layout">
+    <!-- Sidebar -->
+    <div th:replace="~{fragments/layout :: sidebar('dashboard')}"></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div th:replace="~{fragments/layout :: topbar}"></div>
+
+        <!-- Page Content -->
+        <div class="page-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h1>Main Dashboard</h1>
+                    <p class="page-subtitle">Welcome back, manager. Here is what's happening today at the resort.</p>
+                </div>
+                <a th:href="@{/reservations/add}" class="btn btn-success">
+                    &#10753; Add New Reservation
+                </a>
+            </div>
+
+            <!-- Success Message -->
+            <div th:if="${success}" class="alert alert-success">
+                <span>&#10004;</span>
+                <span th:text="${success}"></span>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Reservations</div>
+                    <div class="stat-value" th:text="${dashboard.totalReservations}">0</div>
+                    <div class="stat-sub">This month so far</div>
+                    <div class="stat-icon">&#128197;</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Check-ins Today</div>
+                    <div class="stat-value" th:text="${dashboard.checkInsToday}">0</div>
+                    <div class="stat-sub">Remaining for tonight</div>
+                    <div class="stat-icon" style="color: var(--success);">&#8600;</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Check-outs Today</div>
+                    <div class="stat-value" th:text="${dashboard.checkOutsToday}">0</div>
+                    <div class="stat-sub">Average checkout time 10:30 AM</div>
+                    <div class="stat-icon" style="color: var(--warning);">&#8599;</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Available Rooms</div>
+                    <div class="stat-value">
+                        <span th:text="${dashboard.availableRooms}">0</span>
+                        <span th:if="${dashboard.availableRooms < 15}" class="stat-badge critical">Critical</span>
+                    </div>
+                    <div class="stat-sub">Out of <span th:text="${dashboard.totalRooms}">80</span> total rooms</div>
+                    <div class="stat-icon">&#128719;</div>
+                </div>
+            </div>
+
+            <!-- Recent Reservations Table -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>Recent Reservations</h2>
+                        <p class="card-subtitle">A real-time overview of the latest booking activity.</p>
+                    </div>
+                    <div class="search-bar" style="max-width:200px;">
+                        <span>&#128269;</span>
+                        <input type="text" id="tableFilter" placeholder="Filter by name..."
+                               onkeyup="filterTable()">
+                    </div>
+                </div>
+                <div class="card-body">
+                    <table class="data-table" id="reservationsTable">
+                        <thead>
+                            <tr>
+                                <th>Res. No</th>
+                                <th>Guest Name</th>
+                                <th>Room Type</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="res : ${dashboard.recentReservations}">
+                                <td>
+                                    <a th:href="@{/reservations/profile/{num}(num=${res.reservationNumber})}"
+                                       class="res-link" th:text="${res.reservationNumber}">RES-0000</a>
+                                </td>
+                                <td th:text="${res.guestName}">Guest Name</td>
+                                <td th:text="${res.roomType.displayName}">Room Type</td>
+                                <td th:text="${res.checkInDate}">2024-01-01</td>
+                                <td th:text="${res.checkOutDate}">2024-01-05</td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${res.status.name() == 'CONFIRMED'} ? 'badge-confirmed' :
+                                                          (${res.status.name() == 'CHECKED_IN'} ? 'badge-checked-in' :
+                                                          (${res.status.name() == 'CHECKED_OUT'} ? 'badge-checked-out' : 'badge-cancelled'))"
+                                          th:text="${res.status.displayName}">Status</span>
+                                </td>
+                                <td>
+                                    <a th:href="@{/reservations/profile/{num}(num=${res.reservationNumber})}"
+                                       class="action-link">&#128065; View</a>
+                                    <a th:href="@{/billing/generate/{num}(num=${res.reservationNumber})}"
+                                       class="action-link">&#128196; Bill</a>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(dashboard.recentReservations)}">
+                                <td colspan="7" style="text-align:center; padding:24px; color:var(--gray);">
+                                    No reservations found. Click "Add New Reservation" to create one.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bottom Cards -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Staff Handover Notes</h2>
+                    </div>
+                    <div class="card-body">
+                        <div style="background: var(--bg); border-radius: 8px; padding: 12px 16px;">
+                            <strong>System</strong> <span style="color:var(--gray); font-size:11px;">Today</span>
+                            <p style="font-style:italic; color:var(--gray); font-size:13px; margin-top:4px;">
+                                "Welcome to Ocean View Resort management system v1.2.0. All systems operational."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Special Requests Today</h2>
+                    </div>
+                    <div class="card-body">
+                        <div th:each="res : ${dashboard.recentReservations}"
+                             th:if="${res.specialRequests != null and !res.specialRequests.isEmpty()}"
+                             style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--gray-light); font-size:13px;">
+                            <span th:text="${res.specialRequests}">Request</span>
+                            <span class="badge badge-confirmed" th:text="${res.roomType.displayName}">Room</span>
+                        </div>
+                        <p th:if="${#lists.isEmpty(dashboard.recentReservations)}"
+                           style="color:var(--gray); font-size:13px;">No special requests today.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div th:replace="~{fragments/layout :: footer}"></div>
+    </div>
+
+    <!-- Logout Modal -->
+    <div th:replace="~{fragments/layout :: logoutModal}"></div>
+</div>
+
+<script>
+function filterTable() {
+    var input = document.getElementById('tableFilter');
+    var filter = input.value.toUpperCase();
+    var table = document.getElementById('reservationsTable');
+    var tr = table.getElementsByTagName('tr');
+    for (var i = 1; i < tr.length; i++) {
+        var td = tr[i].getElementsByTagName('td')[1];
+        if (td) {
+            var text = td.textContent || td.innerText;
+            tr[i].style.display = text.toUpperCase().indexOf(filter) > -1 ? '' : 'none';
+        }
+    }
+}
+</script>
+</body>
+</html>

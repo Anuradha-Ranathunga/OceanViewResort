@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install:*)",
+      "Bash(pip3 install:*)",
+      "Bash(python -m pip install:*)",
+      "Bash(python create_presentation.py:*)",
+      "Bash(python create_report.py:*)",
+      "Bash(python -c \"import subprocess; subprocess.run\\([''where'', ''libreoffice''], capture_output=True\\)\")",
+      "Bash(where:*)",
+      "Bash(python -c:*)",
+      "Bash(ls:*)"
+    ]
+  }
+}

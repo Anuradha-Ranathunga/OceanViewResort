@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing &amp; Invoicing - Ocean View Resort</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-layout">
+    <!-- Sidebar -->
+    <div th:replace="~{fragments/layout :: sidebar('billing')}"></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div th:replace="~{fragments/layout :: topbar}"></div>
+
+        <!-- Page Content -->
+        <div class="page-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <a th:href="@{/dashboard}" style="font-size:13px; color:var(--primary);">&larr; Back to Dashboard</a>
+                    <h1>Billing &amp; Invoicing</h1>
+                    <p class="page-subtitle">Manage payments and generate official tax invoices.</p>
+                </div>
+                <div style="display:flex; gap:8px;" th:if="${bill}">
+                    <button class="btn btn-outline" onclick="window.print()">&#128196; Download PDF</button>
+                    <button class="btn btn-success" onclick="window.print()">&#128424; Print Bill</button>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div th:if="${success}" class="alert alert-success">
+                <span>&#10004;</span> <span th:text="${success}"></span>
+            </div>
+            <div th:if="${error}" class="alert alert-danger">
+                <span>&#9888;</span> <span th:text="${error}"></span>
+            </div>
+
+            <div class="billing-layout">
+                <!-- Left Column: Bill Details -->
+                <div>
+                    <!-- Reservation Lookup -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>&#128269; Reservation Lookup</h2>
+                        </div>
+                        <div class="card-body">
+                            <form th:action="@{/billing/lookup}" method="get" class="lookup-box">
+                                <span style="color:var(--gray);">#</span>
+                                <input type="text" name="reservationNumber"
+                                       placeholder="e.g. RES-2024-0812"
+                                       th:value="${bill?.reservationNumber}" required>
+                                <button type="submit" class="btn-verify">Verify</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Bill Details (shown after lookup) -->
+                    <div th:if="${bill}">
+                        <!-- Guest Info -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>&#128100; Guest Information</h2>
+                            </div>
+                            <div class="card-body">
+                                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                                    <div>
+                                        <div class="info-label">Guest Name</div>
+                                        <div class="info-value" th:text="${bill.guestName}">Guest</div>
+                                    </div>
+                                    <div>
+                                        <div class="info-label">Stay Duration</div>
+                                        <div class="info-value">&#128197; <span th:text="${bill.stayDuration}">Dates</span></div>
+                                    </div>
+                                    <div>
+                                        <div class="info-label">Room Type</div>
+                                        <div class="info-value">&#128719; <span th:text="${bill.roomType}">Room</span></div>
+                                    </div>
+                                    <div>
+                                        <div class="info-label">Total Nights</div>
+                                        <div class="info-value">
+                                            <span class="badge badge-checked-in" th:text="${bill.totalNights + ' Nights'}">4 Nights</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charges Breakdown -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>&#128196; Charges Breakdown</h2>
+                            </div>
+                            <div class="card-body">
+                                <table class="charges-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Description</th>
+                                            <th>QTY</th>
+                                            <th>Rate</th>
+                                            <th class="amount">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Room Accommodation (Standard Rate)</td>
+                                            <td th:text="${bill.totalNights}">4</td>
+                                            <td th:text="'$' + ${#numbers.formatDecimal(bill.ratePerNight, 1, 2)}">$250</td>
+                                            <td class="amount" th:text="'$' + ${#numbers.formatDecimal(bill.roomCharges, 1, 2)}">$1000.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Welcome Amenities (Complimentary)</td>
+                                            <td>1</td>
+                                            <td>$0.00</td>
+                                            <td class="amount">$0.00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="total-box">
+                                    <div class="total-row">
+                                        <span>Subtotal</span>
+                                        <span th:text="'$' + ${#numbers.formatDecimal(bill.roomCharges, 1, 2)}">$1000.00</span>
+                                    </div>
+                                    <div class="total-row">
+                                        <span>Service Charge (10%)</span>
+                                        <span th:text="'$' + ${#numbers.formatDecimal(bill.serviceCharge, 1, 2)}">$100.00</span>
+                                    </div>
+                                    <div class="total-row">
+                                        <span>VAT (8%)</span>
+                                        <span th:text="'$' + ${#numbers.formatDecimal(bill.vat, 1, 2)}">$80.00</span>
+                                    </div>
+                                    <div class="total-row grand">
+                                        <span>Total Amount</span>
+                                        <span class="value" th:text="'$' + ${#numbers.formatDecimal(bill.totalAmount, 1, 2)}">$1180.00</span>
+                                    </div>
+                                </div>
+
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; font-size:13px;">
+                                    <span>&#128179; Payment Method: <strong th:text="${bill.paymentMethod}">Pending</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Invoice Preview -->
+                <div th:if="${bill}">
+                    <div style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--gray); margin-bottom:12px; text-align:center;">
+                        Preview Screen
+                    </div>
+                    <div class="invoice-preview" id="invoicePreview">
+                        <!-- Invoice Header -->
+                        <div class="invoice-header">
+                            <div>
+                                <div class="company">&#127796; Ocean View</div>
+                                <div class="company-info">
+                                    Seafront Road, Galle 80000, Sri Lanka<br>
+                                    +94 91 234 5678 | billing@oceanview.lk
+                                </div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div class="invoice-title">TAX INVOICE</div>
+                                <div class="invoice-meta">
+                                    <span th:text="${bill.invoiceNumber}">INV-2024-0001</span><br>
+                                    Date: <span th:text="${bill.createdDate}">14 May 2024</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bill To / Reservation Details -->
+                        <div class="invoice-parties">
+                            <div>
+                                <div class="party-label">Bill To:</div>
+                                <div style="font-weight:600;" th:text="${bill.guestName}">Guest</div>
+                                <div style="font-size:11px; color:var(--gray);" th:text="${bill.email ?: 'N/A'}">email</div>
+                            </div>
+                            <div>
+                                <div class="party-label">Reservation Details:</div>
+                                <div style="font-size:12px;">
+                                    ID: <span th:text="${bill.reservationNumber}">RES-0000</span><br>
+                                    Nights: <span th:text="${bill.totalNights}">4</span>
+                                    (<span th:text="${bill.roomType}">Room</span>)
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Items -->
+                        <table class="invoice-items">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th class="amount-col">Amount (USD)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        Accommodation Charges<br>
+                                        <span style="font-size:10px; color:var(--gray);"
+                                              th:text="${bill.totalNights + ' Nights @ $' + #numbers.formatDecimal(bill.ratePerNight, 1, 2) + '/night'}">
+                                            4 Nights @ $250/night</span>
+                                    </td>
+                                    <td class="amount-col" th:text="'$' + ${#numbers.formatDecimal(bill.roomCharges, 1, 2)}">$1000.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Service Charge (10%)</td>
+                                    <td class="amount-col" th:text="'$' + ${#numbers.formatDecimal(bill.serviceCharge, 1, 2)}">$100.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Tourism VAT (8%)</td>
+                                    <td class="amount-col" th:text="'$' + ${#numbers.formatDecimal(bill.vat, 1, 2)}">$80.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="invoice-total">
+                            <span>TOTAL AMOUNT PAYABLE</span>&nbsp;&nbsp;
+                            <span class="value" th:text="'$' + ${#numbers.formatDecimal(bill.totalAmount, 1, 2)}">$1180.00</span>
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="invoice-notes">
+                            <strong>Notes &amp; Terms:</strong><br>
+                            Please note that all rates are inclusive of local government levies where applicable.
+                            Payments are non-refundable after checkout processing. Thank you for staying at Ocean View Resort - Galle.
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="invoice-footer">
+                            <span>Computer Generated Invoice</span>
+                            <span>Authorized Signature</span>
+                        </div>
+                    </div>
+                    <p style="text-align:center; font-size:11px; color:var(--gray); margin-top:8px;">
+                        Tip: Press Ctrl+P to print this document directly.
+                    </p>
+                </div>
+
+                <!-- Placeholder when no bill loaded -->
+                <div th:if="${bill == null}" style="display:flex; align-items:center; justify-content:center;">
+                    <div style="text-align:center; color:var(--gray);">
+                        <p style="font-size:40px;">&#128196;</p>
+                        <p>Enter a reservation number and click <strong>Verify</strong> to generate a bill.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div th:replace="~{fragments/layout :: footer}"></div>
+    </div>
+
+    <!-- Logout Modal -->
+    <div th:replace="~{fragments/layout :: logoutModal}"></div>
+</div>
+</body>
+</html>

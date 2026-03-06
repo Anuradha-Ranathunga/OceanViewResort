@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(java -version:*)",
+      "Bash(powershell -Command \"[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $ProgressPreference = ''SilentlyContinue''; Invoke-WebRequest -Uri ''https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.6/apache-maven-3.9.6-bin.zip'' -OutFile ''C:/Users/anura_b/apache-maven-3.9.6-bin.zip''\")",
+      "Bash(powershell -Command \"& { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri ''https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.6/apache-maven-3.9.6-bin.zip'' -OutFile ''C:\\\\Users\\\\anura_b\\\\apache-maven-3.9.6-bin.zip'' }\")",
+      "Bash(powershell -Command \"& { Expand-Archive -Path ''C:\\\\Users\\\\anura_b\\\\apache-maven-3.9.6-bin.zip'' -DestinationPath ''C:\\\\Users\\\\anura_b'' -Force }\")",
+      "Bash(C:/Users/anura_b/apache-maven-3.9.6/bin/mvn -version)",
+      "Bash(C:/Users/anura_b/apache-maven-3.9.6/bin/mvn clean install:*)",
+      "Bash(C:/Users/anura_b/apache-maven-3.9.6/bin/mvn clean compile -DskipTests)",
+      "Bash(curl:*)",
+      "Bash(C:/Users/anura_b/apache-maven-3.9.6/bin/mvn spring-boot:run -DskipTests)",
+      "Bash(taskkill:*)",
+      "Bash(mvn clean:*)",
+      "Bash(./mvnw.cmd clean:*)",
+      "Bash(pip install:*)",
+      "Bash(\"D:/Downloads/apache-maven-3.9.12-bin/apache-maven-3.9.12/bin/mvn.cmd\" clean:*)"
+    ]
+  }
+}
